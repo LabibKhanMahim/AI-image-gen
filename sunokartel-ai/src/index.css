@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Space Grotesk", sans-serif;
+  --color-primary: #FF2E93;
+  --color-primary-glow: rgba(255, 46, 147, 0.5);
+  --color-secondary: #08F7FE;
+  --color-secondary-glow: rgba(8, 247, 254, 0.5);
+  --color-bg-dark: #09090b;
+  --color-surface: rgba(255, 255, 255, 0.03);
+  --color-surface-border: rgba(255, 255, 255, 0.08);
+}
+
+@layer base {
+  body {
+    @apply bg-bg-dark text-white font-sans antialiased selection:bg-primary/30 selection:text-white min-h-screen;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(255, 46, 147, 0.08), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(8, 247, 254, 0.08), transparent 25%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-surface backdrop-blur-xl border border-surface-border shadow-2xl;
+  }
+  
+  .neon-button {
+    @apply relative overflow-hidden font-display tracking-wide font-semibold text-white bg-gradient-to-r from-primary to-purple-600 rounded-full px-8 py-3 transition-all duration-300;
+  }
+  .neon-button:hover {
+    box-shadow: 0 0 20px var(--color-primary-glow);
+    @apply scale-105;
+  }
+  
+  .glass-input {
+    @apply w-full bg-black/40 border border-surface-border rounded-xl px-4 py-3 text-white focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px var(--color-secondary-glow);
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-secondary via-purple-400 to-primary;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
