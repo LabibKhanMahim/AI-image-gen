@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+.env.local
+sunokartel-ai/node_modules/
+sunokartel-ai/dist/
+sunokartel-ai/dev_server.log
