@@ -5,5 +5,8 @@ declare global {
       openSelectKey: () => Promise<void>;
     };
   }
+  interface ImportMeta {
+    readonly env: Record<string, string>;
+  }
 }
 export {};
