@@ -26,22 +26,24 @@ const Settings = () => {
           <div className="space-y-4">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <label className="block text-sm font-medium text-gray-300">Your Key</label>
+                <label htmlFor="gemini-key-input" className="block text-sm font-medium text-gray-300 cursor-pointer">Your Key</label>
                 {geminiApiKey && <CheckCircle2 className="w-4 h-4 text-green-500" />}
               </div>
               <div className="flex gap-2">
                 <div className="relative flex-1">
                   <input 
+                    id="gemini-key-input"
                     type={showGeminiKey ? "text" : "password"}
                     value={geminiApiKey}
                     onChange={(e) => setGeminiApiKey(e.target.value)}
                     placeholder="AIzaSy..."
-                    className="glass-input w-full pr-10"
+                    className="glass-input w-full pr-10 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
                   />
                   <button 
                     type="button"
                     onClick={() => setShowGeminiKey(!showGeminiKey)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300"
+                    aria-label={showGeminiKey ? "Hide Gemini API Key" : "Show Gemini API Key"}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none rounded"
                   >
                     {showGeminiKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
@@ -49,7 +51,7 @@ const Settings = () => {
                 {window.aistudio && (
                    <button 
                      onClick={() => window.aistudio?.openSelectKey()}
-                     className="px-4 bg-secondary/10 hover:bg-secondary/20 text-secondary border border-secondary/20 rounded-xl transition-colors text-sm font-medium whitespace-nowrap"
+                     className="px-4 bg-secondary/10 hover:bg-secondary/20 text-secondary border border-secondary/20 rounded-xl transition-colors text-sm font-medium whitespace-nowrap focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
                    >
                      Select Google Key
                    </button>
