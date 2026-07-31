@@ -186,6 +186,7 @@ const Generate = () => {
                     download={`sunokartel-${Date.now()}.png`}
                     className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip"
                     title="Download HD"
+                    aria-label="Download generated image in high definition"
                   >
                     <Download className="w-5 h-5" />
                   </a>
@@ -194,6 +195,7 @@ const Generate = () => {
                     state={{ imageToEdit: imageUrl }}
                     className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip"
                     title="Send to Editor"
+                    aria-label="Send generated image to the editor"
                   >
                     <Wand2 className="w-5 h-5" />
                   </Link>
