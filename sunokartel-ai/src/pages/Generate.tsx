@@ -101,7 +101,7 @@ const Generate = () => {
             
             {!hasApiKey && (
               <div className="mb-4 text-xs text-gray-400 p-3 rounded-xl bg-surface border border-surface-border flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-primary shrink-0" />
+                <AlertTriangle className="w-4 h-4 text-primary shrink-0" aria-hidden="true" />
                 <div>
                   <p>You have used {freeImagesGenerated} / {maxFreeImages} free images.</p>
                   <Link to="/settings" className="text-secondary hover:underline mt-1 inline-block">Add API key for unlimited</Link>
@@ -186,16 +186,18 @@ const Generate = () => {
                     download={`sunokartel-${Date.now()}.png`}
                     className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip"
                     title="Download HD"
+                    aria-label="Download HD image"
                   >
-                    <Download className="w-5 h-5" />
+                    <Download className="w-5 h-5" aria-hidden="true" />
                   </a>
                   <Link 
                     to="/edit" 
                     state={{ imageToEdit: imageUrl }}
                     className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip"
                     title="Send to Editor"
+                    aria-label="Send image to Editor"
                   >
-                    <Wand2 className="w-5 h-5" />
+                    <Wand2 className="w-5 h-5" aria-hidden="true" />
                   </Link>
                 </div>
               </motion.div>
