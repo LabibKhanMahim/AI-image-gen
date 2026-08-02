@@ -91,8 +91,9 @@ const Generate = () => {
         {/* Left Col: Controls */}
         <div className="lg:col-span-4 space-y-6">
           <div className="glass-panel p-6 rounded-2xl">
-            <label className="block text-sm font-medium text-gray-300 mb-2">Prompt</label>
+            <label htmlFor="image-prompt" className="block text-sm font-medium text-gray-300 mb-2">Prompt</label>
             <textarea 
+              id="image-prompt"
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
               className="glass-input min-h-[160px] resize-none mb-4"
@@ -186,6 +187,7 @@ const Generate = () => {
                     download={`sunokartel-${Date.now()}.png`}
                     className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip"
                     title="Download HD"
+                    aria-label="Download generated image as HD PNG"
                   >
                     <Download className="w-5 h-5" />
                   </a>
@@ -194,6 +196,7 @@ const Generate = () => {
                     state={{ imageToEdit: imageUrl }}
                     className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip"
                     title="Send to Editor"
+                    aria-label="Send generated image to AI Editor"
                   >
                     <Wand2 className="w-5 h-5" />
                   </Link>
