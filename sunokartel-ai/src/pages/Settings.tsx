@@ -26,12 +26,13 @@ const Settings = () => {
           <div className="space-y-4">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <label className="block text-sm font-medium text-gray-300">Your Key</label>
+                <label htmlFor="gemini-api-key" className="block text-sm font-medium text-gray-300">Your Key</label>
                 {geminiApiKey && <CheckCircle2 className="w-4 h-4 text-green-500" />}
               </div>
               <div className="flex gap-2">
                 <div className="relative flex-1">
                   <input 
+                    id="gemini-api-key"
                     type={showGeminiKey ? "text" : "password"}
                     value={geminiApiKey}
                     onChange={(e) => setGeminiApiKey(e.target.value)}
@@ -40,8 +41,9 @@ const Settings = () => {
                   />
                   <button 
                     type="button"
+                    aria-label={showGeminiKey ? "Hide API Key" : "Show API Key"}
                     onClick={() => setShowGeminiKey(!showGeminiKey)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 rounded-md"
                   >
                     {showGeminiKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
