@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Stage, Layer, Image as KonvaImage, Rect, Transformer, Text, Line, Group } from 'react-konva';
-import { Download, Upload, ZoomIn, ZoomOut, RotateCcw, Crop, Type, Paintbrush, Layers, Eraser, Wand2, Loader2, Undo, Redo, Save, Image as ImageIcon, SlidersHorizontal, Settings2, Trash2, Plus, Eye, EyeOff, Lock, Unlock, FolderPlus, ArrowUp, ArrowDown, Scan } from 'lucide-react';
+import { Download, Upload, ZoomIn, ZoomOut, RotateCcw, Crop, Type, Paintbrush, Layers, Eraser, Wand2, Loader2, Undo, Redo, Save, Image as ImageIcon, SlidersHorizontal, Settings2, Trash2, Plus, Eye, EyeOff, Lock, Unlock, FolderPlus, ArrowUp, ArrowDown, Scan, MousePointer } from 'lucide-react';
 import useImage from 'use-image';
 import { useStore } from '../store/useStore';
 import { analyzeImageForObjects, editImageWithGemini } from '../lib/gemini';
@@ -396,7 +396,7 @@ const Editor = () => {
         {/* Toolbar */}
         <div className="w-16 flex flex-col gap-2 glass-panel rounded-2xl p-2 items-center overflow-y-auto z-10">
            {[
-             { id: 'select', icon: Paintbrush, title: 'Select/Move' },
+             { id: 'select', icon: MousePointer, title: 'Select/Move' },
              { id: 'crop', icon: Crop, title: 'Crop' },
              { id: 'paintbrush', icon: Paintbrush, title: 'Brush' },
              { id: 'text', icon: Type, title: 'Text' },
@@ -407,6 +407,7 @@ const Editor = () => {
                onClick={() => setActiveTool(t.id)}
                className={`p-3 rounded-xl transition-all tooltip ${activeTool === t.id ? 'bg-secondary/20 text-secondary' : 'hover:bg-surface text-gray-400 hover:text-white'}`}
                title={t.title}
+               aria-label={t.title}
              >
                <t.icon className="w-5 h-5" />
              </button>
@@ -414,13 +415,13 @@ const Editor = () => {
 
            <div className="w-8 h-[1px] bg-surface-border my-2 shrink-0" />
 
-           <button onClick={() => setScale(s => s * 1.1)} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0" title="Zoom In"><ZoomIn className="w-5 h-5" /></button>
-           <button onClick={() => setScale(s => Math.max(0.1, s / 1.1))} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0" title="Zoom Out"><ZoomOut className="w-5 h-5" /></button>
-           <button onClick={() => setRotation(r => r + 90)} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0" title="Rotate"><RotateCcw className="w-5 h-5" /></button>
+           <button onClick={() => setScale(s => s * 1.1)} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0" title="Zoom In" aria-label="Zoom In"><ZoomIn className="w-5 h-5" /></button>
+           <button onClick={() => setScale(s => Math.max(0.1, s / 1.1))} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0" title="Zoom Out" aria-label="Zoom Out"><ZoomOut className="w-5 h-5" /></button>
+           <button onClick={() => setRotation(r => r + 90)} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0" title="Rotate" aria-label="Rotate"><RotateCcw className="w-5 h-5" /></button>
            
            <div className="w-8 h-[1px] bg-surface-border my-2 shrink-0" />
-           <button onClick={handleUndo} disabled={historyStep === 0} className="p-3 rounded-xl hover:bg-surface text-gray-400 disabled:opacity-30 shrink-0" title="Undo"><Undo className="w-5 h-5" /></button>
-           <button onClick={handleRedo} disabled={historyStep === history.length - 1} className="p-3 rounded-xl hover:bg-surface text-gray-400 disabled:opacity-30 shrink-0" title="Redo"><Redo className="w-5 h-5" /></button>
+           <button onClick={handleUndo} disabled={historyStep === 0} className="p-3 rounded-xl hover:bg-surface text-gray-400 disabled:opacity-30 shrink-0" title="Undo" aria-label="Undo"><Undo className="w-5 h-5" /></button>
+           <button onClick={handleRedo} disabled={historyStep === history.length - 1} className="p-3 rounded-xl hover:bg-surface text-gray-400 disabled:opacity-30 shrink-0" title="Redo" aria-label="Redo"><Redo className="w-5 h-5" /></button>
         </div>
 
         {/* Canvas Area */}
