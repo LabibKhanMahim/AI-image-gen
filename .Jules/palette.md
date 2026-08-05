@@ -1,0 +1,5 @@
+# Palette's Journal 🎨
+
+## 2025-02-18 - Glassmorphism Form Inputs & Floating Action Tooltips
+**Learning:** In highly customized dark-theme interfaces (such as glassmorphism studios), standard browser input elements and action overlays are often heavily customized. While visually striking, these layouts frequently lose essential accessibility and user feedback features—such as label-to-input associations (`htmlFor`), native focus rings, and action descriptions for screen-readers. For complex AI prompt inputs, users benefit significantly from a non-obtrusive inline clear option, coupled with an active character boundary indicator that updates dynamically. Adding proper ARIA labeling to floating overlay buttons ensures that screen reader users can navigate and trigger complex workflows seamlessly without breaking standard UX flow.
+**Action:** Always verify that every custom input field is linked with a `<label htmlFor="...">` and has an explicit `id`. Ensure all overlay actions (like downloads or internal transitions) are annotated with `aria-label` and have robust focus visibility styling.

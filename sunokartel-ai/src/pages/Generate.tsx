@@ -91,13 +91,35 @@ const Generate = () => {
         {/* Left Col: Controls */}
         <div className="lg:col-span-4 space-y-6">
           <div className="glass-panel p-6 rounded-2xl">
-            <label className="block text-sm font-medium text-gray-300 mb-2">Prompt</label>
-            <textarea 
-              value={prompt}
-              onChange={(e) => setPrompt(e.target.value)}
-              className="glass-input min-h-[160px] resize-none mb-4"
-              placeholder="Describe what you want to see... e.g., A cyberpunk city in the rain..."
-            />
+            <div className="flex justify-between items-center mb-2">
+              <label htmlFor="prompt-input" className="block text-sm font-medium text-gray-300">Prompt</label>
+              {prompt && (
+                <button
+                  type="button"
+                  onClick={() => setPrompt('')}
+                  className="text-xs text-primary hover:text-secondary transition-colors cursor-pointer font-medium focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded px-1"
+                  aria-label="Clear prompt text"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+            <div className="relative mb-4">
+              <textarea
+                id="prompt-input"
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value.slice(0, 1000))}
+                className="glass-input min-h-[160px] w-full resize-none pb-8"
+                placeholder="Describe what you want to see... e.g., A cyberpunk city in the rain..."
+                maxLength={1000}
+              />
+              <div
+                className="absolute bottom-2 right-3 text-[10px] text-gray-500 font-mono select-none"
+                aria-live="polite"
+              >
+                {prompt.length}/1000
+              </div>
+            </div>
             
             {!hasApiKey && (
               <div className="mb-4 text-xs text-gray-400 p-3 rounded-xl bg-surface border border-surface-border flex items-start gap-2">
@@ -147,7 +169,8 @@ const Generate = () => {
                   <button 
                     key={p} 
                     onClick={() => setPrompt(p)}
-                    className="block w-full text-left p-3 rounded-xl bg-surface border border-surface-border hover:bg-surface-border transition-colors text-sm text-gray-400 hover:text-white"
+                    aria-label={`Use suggestion: ${p}`}
+                    className="block w-full text-left p-3 rounded-xl bg-surface border border-surface-border hover:bg-surface-border transition-colors text-sm text-gray-400 hover:text-white focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-secondary"
                   >
                     {p}
                   </button>
@@ -184,7 +207,8 @@ const Generate = () => {
                   <a 
                     href={imageUrl} 
                     download={`sunokartel-${Date.now()}.png`}
-                    className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip"
+                    aria-label="Download HD image"
+                    className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-secondary"
                     title="Download HD"
                   >
                     <Download className="w-5 h-5" />
@@ -192,7 +216,8 @@ const Generate = () => {
                   <Link 
                     to="/edit" 
                     state={{ imageToEdit: imageUrl }}
-                    className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip"
+                    aria-label="Send image to editor"
+                    className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-secondary"
                     title="Send to Editor"
                   >
                     <Wand2 className="w-5 h-5" />
