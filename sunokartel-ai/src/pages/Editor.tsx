@@ -396,17 +396,18 @@ const Editor = () => {
         {/* Toolbar */}
         <div className="w-16 flex flex-col gap-2 glass-panel rounded-2xl p-2 items-center overflow-y-auto z-10">
            {[
-             { id: 'select', icon: Paintbrush, title: 'Select/Move' },
-             { id: 'crop', icon: Crop, title: 'Crop' },
-             { id: 'paintbrush', icon: Paintbrush, title: 'Brush' },
-             { id: 'text', icon: Type, title: 'Text' },
-             { id: 'erase', icon: Eraser, title: 'Erase' },
+             { id: 'select', icon: Paintbrush, title: 'Select/Move', ariaLabel: 'Select and move tool' },
+             { id: 'crop', icon: Crop, title: 'Crop', ariaLabel: 'Crop tool' },
+             { id: 'paintbrush', icon: Paintbrush, title: 'Brush', ariaLabel: 'Paintbrush tool' },
+             { id: 'text', icon: Type, title: 'Text', ariaLabel: 'Text tool' },
+             { id: 'erase', icon: Eraser, title: 'Erase', ariaLabel: 'Eraser tool' },
            ].map((t, idx) => (
              <button 
                key={idx}
                onClick={() => setActiveTool(t.id)}
                className={`p-3 rounded-xl transition-all tooltip ${activeTool === t.id ? 'bg-secondary/20 text-secondary' : 'hover:bg-surface text-gray-400 hover:text-white'}`}
                title={t.title}
+               aria-label={t.ariaLabel}
              >
                <t.icon className="w-5 h-5" />
              </button>
@@ -414,13 +415,50 @@ const Editor = () => {
 
            <div className="w-8 h-[1px] bg-surface-border my-2 shrink-0" />
 
-           <button onClick={() => setScale(s => s * 1.1)} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0" title="Zoom In"><ZoomIn className="w-5 h-5" /></button>
-           <button onClick={() => setScale(s => Math.max(0.1, s / 1.1))} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0" title="Zoom Out"><ZoomOut className="w-5 h-5" /></button>
-           <button onClick={() => setRotation(r => r + 90)} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0" title="Rotate"><RotateCcw className="w-5 h-5" /></button>
+           <button
+             onClick={() => setScale(s => s * 1.1)}
+             className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0"
+             title="Zoom In"
+             aria-label="Zoom in canvas"
+           >
+             <ZoomIn className="w-5 h-5" />
+           </button>
+           <button
+             onClick={() => setScale(s => Math.max(0.1, s / 1.1))}
+             className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0"
+             title="Zoom Out"
+             aria-label="Zoom out canvas"
+           >
+             <ZoomOut className="w-5 h-5" />
+           </button>
+           <button
+             onClick={() => setRotation(r => r + 90)}
+             className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0"
+             title="Rotate"
+             aria-label="Rotate canvas 90 degrees clockwise"
+           >
+             <RotateCcw className="w-5 h-5" />
+           </button>
            
            <div className="w-8 h-[1px] bg-surface-border my-2 shrink-0" />
-           <button onClick={handleUndo} disabled={historyStep === 0} className="p-3 rounded-xl hover:bg-surface text-gray-400 disabled:opacity-30 shrink-0" title="Undo"><Undo className="w-5 h-5" /></button>
-           <button onClick={handleRedo} disabled={historyStep === history.length - 1} className="p-3 rounded-xl hover:bg-surface text-gray-400 disabled:opacity-30 shrink-0" title="Redo"><Redo className="w-5 h-5" /></button>
+           <button
+             onClick={handleUndo}
+             disabled={historyStep === 0}
+             className="p-3 rounded-xl hover:bg-surface text-gray-400 disabled:opacity-30 shrink-0"
+             title="Undo"
+             aria-label="Undo last action"
+           >
+             <Undo className="w-5 h-5" />
+           </button>
+           <button
+             onClick={handleRedo}
+             disabled={historyStep === history.length - 1}
+             className="p-3 rounded-xl hover:bg-surface text-gray-400 disabled:opacity-30 shrink-0"
+             title="Redo"
+             aria-label="Redo last action"
+           >
+             <Redo className="w-5 h-5" />
+           </button>
         </div>
 
         {/* Canvas Area */}
