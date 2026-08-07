@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Wand2, Download, AlertTriangle, Key, Loader2, Maximize2, Image as ImageIcon } from 'lucide-react';
+import { Wand2, Download, AlertTriangle, Key, Loader2, Maximize2, Image as ImageIcon, X } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { generateImageWithGemini } from '../lib/gemini';
 import { Link } from 'react-router-dom';
@@ -91,13 +91,31 @@ const Generate = () => {
         {/* Left Col: Controls */}
         <div className="lg:col-span-4 space-y-6">
           <div className="glass-panel p-6 rounded-2xl">
-            <label className="block text-sm font-medium text-gray-300 mb-2">Prompt</label>
-            <textarea 
-              value={prompt}
-              onChange={(e) => setPrompt(e.target.value)}
-              className="glass-input min-h-[160px] resize-none mb-4"
-              placeholder="Describe what you want to see... e.g., A cyberpunk city in the rain..."
-            />
+            <label htmlFor="prompt-input" className="block text-sm font-medium text-gray-300 mb-2">Prompt</label>
+            <div className="relative mb-4">
+              <textarea
+                id="prompt-input"
+                value={prompt}
+                onChange={(e) => setPrompt(e.target.value.slice(0, 1000))}
+                className="glass-input min-h-[160px] resize-none pr-10 pb-8"
+                placeholder="Describe what you want to see... e.g., A cyberpunk city in the rain..."
+                maxLength={1000}
+              />
+              {prompt && (
+                <button
+                  type="button"
+                  onClick={() => setPrompt('')}
+                  className="absolute right-3 top-3 text-gray-400 hover:text-white focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none rounded-lg p-1 transition-colors"
+                  aria-label="Clear prompt"
+                  title="Clear prompt"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+              <div className="absolute right-3 bottom-3 text-xs text-gray-500 font-medium">
+                {prompt.length}/1000
+              </div>
+            </div>
             
             {!hasApiKey && (
               <div className="mb-4 text-xs text-gray-400 p-3 rounded-xl bg-surface border border-surface-border flex items-start gap-2">
@@ -184,16 +202,18 @@ const Generate = () => {
                   <a 
                     href={imageUrl} 
                     download={`sunokartel-${Date.now()}.png`}
-                    className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip"
+                    className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
                     title="Download HD"
+                    aria-label="Download HD image"
                   >
                     <Download className="w-5 h-5" />
                   </a>
                   <Link 
                     to="/edit" 
                     state={{ imageToEdit: imageUrl }}
-                    className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip"
+                    className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
                     title="Send to Editor"
+                    aria-label="Send image to editor"
                   >
                     <Wand2 className="w-5 h-5" />
                   </Link>

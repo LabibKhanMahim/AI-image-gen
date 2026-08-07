@@ -135,7 +135,11 @@ const Sidebar = ({ mobileOpen, setMobileOpen }: { mobileOpen: boolean, setMobile
               className="fixed inset-y-0 left-0 w-72 bg-[#09090b] border-r border-surface-border z-50 lg:hidden"
             >
               {content}
-              <button onClick={() => setMobileOpen(false)} className="absolute top-6 right-4 text-gray-400 hover:text-white">
+              <button
+                onClick={() => setMobileOpen(false)}
+                className="absolute top-6 right-4 text-gray-400 hover:text-white rounded-lg focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none p-1 transition-all"
+                aria-label="Close navigation menu"
+              >
                 <X className="w-6 h-6" />
               </button>
             </motion.div>
@@ -150,7 +154,11 @@ const Header = ({ setMobileOpen }: { setMobileOpen: (v: boolean) => void }) => {
   return (
     <header className="sticky top-0 z-30 h-16 bg-bg-dark/80 backdrop-blur-xl border-b border-surface-border flex items-center justify-between px-4 lg:px-8">
       <div className="flex items-center gap-4">
-        <button className="lg:hidden text-gray-400 hover:text-white" onClick={() => setMobileOpen(true)}>
+        <button
+          className="lg:hidden text-gray-400 hover:text-white rounded-lg focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none p-1 transition-all"
+          onClick={() => setMobileOpen(true)}
+          aria-label="Open navigation menu"
+        >
           <Menu className="w-6 h-6" />
         </button>
       </div>
@@ -166,7 +174,8 @@ const Header = ({ setMobileOpen }: { setMobileOpen: (v: boolean) => void }) => {
           href="https://www.youtube.com/@SUNOKARTEL" 
           target="_blank" 
           rel="noreferrer"
-          className="text-gray-400 hover:text-red-500 transition-colors"
+          className="text-gray-400 hover:text-red-500 transition-colors rounded-lg focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none p-1 transition-all"
+          aria-label="Subscribe to SUNOKARTEL on YouTube"
         >
           <Youtube className="w-6 h-6" />
         </a>
