@@ -41,7 +41,9 @@ const Settings = () => {
                   <button 
                     type="button"
                     onClick={() => setShowGeminiKey(!showGeminiKey)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-gray-300 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none rounded-md p-1"
+                    title={showGeminiKey ? "Hide API Key" : "Show API Key"}
+                    aria-label={showGeminiKey ? "Hide API Key" : "Show API Key"}
                   >
                     {showGeminiKey ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
