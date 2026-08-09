@@ -405,8 +405,9 @@ const Editor = () => {
              <button 
                key={idx}
                onClick={() => setActiveTool(t.id)}
-               className={`p-3 rounded-xl transition-all tooltip ${activeTool === t.id ? 'bg-secondary/20 text-secondary' : 'hover:bg-surface text-gray-400 hover:text-white'}`}
+               className={`p-3 rounded-xl transition-all tooltip focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none ${activeTool === t.id ? 'bg-secondary/20 text-secondary' : 'hover:bg-surface text-gray-400 hover:text-white'}`}
                title={t.title}
+               aria-label={t.title}
              >
                <t.icon className="w-5 h-5" />
              </button>
@@ -414,13 +415,13 @@ const Editor = () => {
 
            <div className="w-8 h-[1px] bg-surface-border my-2 shrink-0" />
 
-           <button onClick={() => setScale(s => s * 1.1)} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0" title="Zoom In"><ZoomIn className="w-5 h-5" /></button>
-           <button onClick={() => setScale(s => Math.max(0.1, s / 1.1))} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0" title="Zoom Out"><ZoomOut className="w-5 h-5" /></button>
-           <button onClick={() => setRotation(r => r + 90)} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0" title="Rotate"><RotateCcw className="w-5 h-5" /></button>
+           <button onClick={() => setScale(s => s * 1.1)} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none" title="Zoom In" aria-label="Zoom In"><ZoomIn className="w-5 h-5" /></button>
+           <button onClick={() => setScale(s => Math.max(0.1, s / 1.1))} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none" title="Zoom Out" aria-label="Zoom Out"><ZoomOut className="w-5 h-5" /></button>
+           <button onClick={() => setRotation(r => r + 90)} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0" title="Rotate" aria-label="Rotate clockwise"><RotateCcw className="w-5 h-5" /></button>
            
            <div className="w-8 h-[1px] bg-surface-border my-2 shrink-0" />
-           <button onClick={handleUndo} disabled={historyStep === 0} className="p-3 rounded-xl hover:bg-surface text-gray-400 disabled:opacity-30 shrink-0" title="Undo"><Undo className="w-5 h-5" /></button>
-           <button onClick={handleRedo} disabled={historyStep === history.length - 1} className="p-3 rounded-xl hover:bg-surface text-gray-400 disabled:opacity-30 shrink-0" title="Redo"><Redo className="w-5 h-5" /></button>
+           <button onClick={handleUndo} disabled={historyStep === 0} className="p-3 rounded-xl hover:bg-surface text-gray-400 disabled:opacity-30 shrink-0 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none" title="Undo" aria-label="Undo"><Undo className="w-5 h-5" /></button>
+           <button onClick={handleRedo} disabled={historyStep === history.length - 1} className="p-3 rounded-xl hover:bg-surface text-gray-400 disabled:opacity-30 shrink-0" title="Redo" aria-label="Redo"><Redo className="w-5 h-5" /></button>
         </div>
 
         {/* Canvas Area */}
@@ -903,7 +904,9 @@ const Editor = () => {
                              setLayerDefs(newDefs);
                              saveHistory(lines, texts, newDefs);
                            }}
-                           className={`p-1 rounded hover:bg-white/10 ${layer.visible ? 'text-gray-300' : 'text-gray-600'}`}
+                           className={`p-1 rounded hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none ${layer.visible ? 'text-gray-300' : 'text-gray-600'}`}
+                           title={layer.visible ? "Hide layer" : "Show layer"}
+                           aria-label={layer.visible ? "Hide layer" : "Show layer"}
                          >
                            {layer.visible ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
                          </button>
@@ -914,7 +917,9 @@ const Editor = () => {
                              setLayerDefs(newDefs);
                              saveHistory(lines, texts, newDefs);
                            }}
-                           className={`p-1 rounded hover:bg-white/10 ${layer.locked ? 'text-red-400' : 'text-gray-500'}`}
+                           className={`p-1 rounded hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none ${layer.locked ? 'text-red-400' : 'text-gray-500'}`}
+                           title={layer.locked ? "Unlock layer" : "Lock layer"}
+                           aria-label={layer.locked ? "Unlock layer" : "Lock layer"}
                          >
                            {layer.locked ? <Lock className="w-3 h-3" /> : <Unlock className="w-3 h-3" />}
                          </button>
@@ -930,8 +935,9 @@ const Editor = () => {
                              const newDefs = layerDefs.map(l => l.id === layer.id ? { ...l, name: e.target.value } : l);
                              saveHistory(lines, texts, newDefs);
                            }}
-                           className="bg-transparent border-none outline-none text-sm font-medium w-full truncate"
+                           className="bg-transparent border-none outline-none text-sm font-medium w-full truncate focus-visible:ring-1 focus-visible:ring-secondary focus-visible:bg-white/5 rounded px-1"
                            onClick={(e) => e.stopPropagation()}
+                           aria-label="Layer name"
                          />
                        </div>
                        
@@ -949,7 +955,9 @@ const Editor = () => {
                                setLayerDefs(newDefs);
                                saveHistory(lines, texts, newDefs);
                              }}
-                             className="p-0.5 text-gray-500 hover:text-white disabled:opacity-30"
+                             className="p-0.5 text-gray-500 hover:text-white disabled:opacity-30 focus-visible:ring-1 focus-visible:ring-secondary focus-visible:outline-none"
+                             title="Move layer up"
+                             aria-label="Move layer up"
                            >
                              <ArrowUp className="w-3 h-3" />
                            </button>
@@ -965,7 +973,9 @@ const Editor = () => {
                                setLayerDefs(newDefs);
                                saveHistory(lines, texts, newDefs);
                              }}
-                             className="p-0.5 text-gray-500 hover:text-white disabled:opacity-30"
+                             className="p-0.5 text-gray-500 hover:text-white disabled:opacity-30 focus-visible:ring-1 focus-visible:ring-secondary focus-visible:outline-none"
+                             title="Move layer down"
+                             aria-label="Move layer down"
                            >
                              <ArrowDown className="w-3 h-3" />
                            </button>
@@ -973,6 +983,7 @@ const Editor = () => {
                          {layer.id !== 'bg-layer' && index < layerDefs.length - 1 && layerDefs[index + 1].id !== 'bg-layer' && (
                            <button 
                              title="Merge Down"
+                             aria-label="Merge Down"
                              onClick={(e) => {
                                e.stopPropagation();
                                const targetLayer = layerDefs[index + 1];
@@ -987,13 +998,15 @@ const Editor = () => {
                                if (activeLayerId === layer.id) setActiveLayerId(targetLayer.id);
                                saveHistory(newLines, newTexts, newDefs);
                              }}
-                             className="p-1.5 rounded bg-surface border border-surface-border hover:bg-white/10 ml-1 transition-colors text-gray-400"
+                             className="p-1.5 rounded bg-surface border border-surface-border hover:bg-white/10 ml-1 transition-colors text-gray-400 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
                            >
                              <Layers className="w-3 h-3" />
                            </button>
                          )}
                          {layer.id !== 'bg-layer' && (
                            <button 
+                             title="Delete layer"
+                             aria-label="Delete layer"
                              onClick={(e) => {
                                e.stopPropagation();
                                if (confirm('Delete layer?')) {
@@ -1010,7 +1023,7 @@ const Editor = () => {
                                   saveHistory(newLines, newTexts, newDefs);
                                }
                              }}
-                             className="p-1.5 rounded bg-red-500/10 text-red-400 hover:bg-red-500/20 ml-1 transition-colors"
+                             className="p-1.5 rounded bg-red-500/10 text-red-400 hover:bg-red-500/20 ml-1 transition-colors focus-visible:ring-2 focus-visible:ring-red-500 focus-visible:outline-none"
                            >
                              <Trash2 className="w-3 h-3" />
                            </button>
