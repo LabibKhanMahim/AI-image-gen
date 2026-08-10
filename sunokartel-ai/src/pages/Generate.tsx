@@ -91,11 +91,12 @@ const Generate = () => {
         {/* Left Col: Controls */}
         <div className="lg:col-span-4 space-y-6">
           <div className="glass-panel p-6 rounded-2xl">
-            <label className="block text-sm font-medium text-gray-300 mb-2">Prompt</label>
+            <label htmlFor="prompt-input" className="block text-sm font-medium text-gray-300 mb-2">Prompt</label>
             <textarea 
+              id="prompt-input"
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
-              className="glass-input min-h-[160px] resize-none mb-4"
+              className="glass-input min-h-[160px] resize-none mb-4 focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
               placeholder="Describe what you want to see... e.g., A cyberpunk city in the rain..."
             />
             
@@ -177,23 +178,25 @@ const Generate = () => {
             )}
 
             {imageUrl && !isGenerating && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="relative w-full h-full group">
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="relative w-full h-full group focus-within:outline-none">
                 <img src={imageUrl} alt="Generated UI" className="w-full h-full object-contain" />
                 
-                <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 focus-within:opacity-100 transition-opacity">
                   <a 
                     href={imageUrl} 
                     download={`sunokartel-${Date.now()}.png`}
-                    className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip"
+                    className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
                     title="Download HD"
+                    aria-label="Download high-definition image"
                   >
                     <Download className="w-5 h-5" />
                   </a>
                   <Link 
                     to="/edit" 
                     state={{ imageToEdit: imageUrl }}
-                    className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip"
+                    className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
                     title="Send to Editor"
+                    aria-label="Send image to editor"
                   >
                     <Wand2 className="w-5 h-5" />
                   </Link>
