@@ -1,0 +1,3 @@
+## 2025-08-11 - Hover Action Overlay Keyboard Accessibility
+**Learning:** Hover-triggered overlay actions (e.g., download, edit buttons on top of image cards) are completely invisible to keyboard-only users navigating via Tab unless focus-within or focus-within-group classes are applied to the parent container. Adding proper focus ring styling (`focus-visible:ring-2`) and `aria-label` tags guarantees that screen reader and keyboard users can both visually identify and correctly understand what the icon-only buttons do.
+**Action:** Always pair `group-hover:opacity-100` with `group-focus-within:opacity-100` or `focus-within:opacity-100` for overlay card interactions.
