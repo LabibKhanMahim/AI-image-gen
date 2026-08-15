@@ -1,0 +1,6 @@
+node_modules/
+dist/
+sunokartel-ai/node_modules/
+sunokartel-ai/dist/
+.DS_Store
+*.log
