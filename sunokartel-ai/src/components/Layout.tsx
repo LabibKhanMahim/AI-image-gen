@@ -67,7 +67,7 @@ const Sidebar = ({ mobileOpen, setMobileOpen }: { mobileOpen: boolean, setMobile
               to={link.path}
               onClick={() => setMobileOpen(false)}
               className={cn(
-                "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group relative overflow-hidden",
+                "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 group relative overflow-hidden focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none",
                 isActive ? "text-white" : "text-gray-400 hover:text-white"
               )}
             >
@@ -90,7 +90,8 @@ const Sidebar = ({ mobileOpen, setMobileOpen }: { mobileOpen: boolean, setMobile
         {user ? (
           <button 
             onClick={handleLogout}
-            className="w-full flex items-center justify-between px-4 py-3 hover:bg-surface rounded-xl transition-colors text-gray-400 hover:text-white"
+            aria-label="Log out"
+            className="w-full flex items-center justify-between px-4 py-3 hover:bg-surface rounded-xl transition-colors text-gray-400 hover:text-white focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none"
           >
             <div className="flex items-center gap-2">
               {user.photoURL ? (
@@ -135,7 +136,11 @@ const Sidebar = ({ mobileOpen, setMobileOpen }: { mobileOpen: boolean, setMobile
               className="fixed inset-y-0 left-0 w-72 bg-[#09090b] border-r border-surface-border z-50 lg:hidden"
             >
               {content}
-              <button onClick={() => setMobileOpen(false)} className="absolute top-6 right-4 text-gray-400 hover:text-white">
+              <button
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close navigation menu"
+                className="absolute top-6 right-4 text-gray-400 hover:text-white focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none rounded-lg p-1"
+              >
                 <X className="w-6 h-6" />
               </button>
             </motion.div>
@@ -150,7 +155,11 @@ const Header = ({ setMobileOpen }: { setMobileOpen: (v: boolean) => void }) => {
   return (
     <header className="sticky top-0 z-30 h-16 bg-bg-dark/80 backdrop-blur-xl border-b border-surface-border flex items-center justify-between px-4 lg:px-8">
       <div className="flex items-center gap-4">
-        <button className="lg:hidden text-gray-400 hover:text-white" onClick={() => setMobileOpen(true)}>
+        <button
+          className="lg:hidden text-gray-400 hover:text-white focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none rounded-lg p-1"
+          onClick={() => setMobileOpen(true)}
+          aria-label="Open navigation menu"
+        >
           <Menu className="w-6 h-6" />
         </button>
       </div>
@@ -166,7 +175,8 @@ const Header = ({ setMobileOpen }: { setMobileOpen: (v: boolean) => void }) => {
           href="https://www.youtube.com/@SUNOKARTEL" 
           target="_blank" 
           rel="noreferrer"
-          className="text-gray-400 hover:text-red-500 transition-colors"
+          aria-label="Visit SUNOKARTEL YouTube Channel"
+          className="text-gray-400 hover:text-red-500 transition-colors focus-visible:ring-2 focus-visible:ring-secondary focus-visible:outline-none rounded-lg p-1"
         >
           <Youtube className="w-6 h-6" />
         </a>
