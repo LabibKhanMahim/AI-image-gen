@@ -180,20 +180,22 @@ const Generate = () => {
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="relative w-full h-full group">
                 <img src={imageUrl} alt="Generated UI" className="w-full h-full object-contain" />
                 
-                <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="absolute top-4 right-4 flex gap-2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity">
                   <a 
                     href={imageUrl} 
                     download={`sunokartel-${Date.now()}.png`}
-                    className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip"
+                    className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 focus-visible:ring-2 focus-visible:ring-secondary outline-none transition-colors tooltip"
                     title="Download HD"
+                    aria-label="Download HD"
                   >
                     <Download className="w-5 h-5" />
                   </a>
                   <Link 
                     to="/edit" 
                     state={{ imageToEdit: imageUrl }}
-                    className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 transition-colors tooltip"
+                    className="p-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-xl hover:bg-black/80 focus-visible:ring-2 focus-visible:ring-secondary outline-none transition-colors tooltip"
                     title="Send to Editor"
+                    aria-label="Send to Editor"
                   >
                     <Wand2 className="w-5 h-5" />
                   </Link>
