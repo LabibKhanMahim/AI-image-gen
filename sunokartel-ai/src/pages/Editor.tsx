@@ -405,7 +405,9 @@ const Editor = () => {
              <button 
                key={idx}
                onClick={() => setActiveTool(t.id)}
-               className={`p-3 rounded-xl transition-all tooltip ${activeTool === t.id ? 'bg-secondary/20 text-secondary' : 'hover:bg-surface text-gray-400 hover:text-white'}`}
+               aria-label={t.title}
+               aria-pressed={activeTool === t.id}
+               className={`p-3 rounded-xl transition-all tooltip focus-visible:ring-2 focus-visible:ring-primary focus:outline-none ${activeTool === t.id ? 'bg-secondary/20 text-secondary' : 'hover:bg-surface text-gray-400 hover:text-white'}`}
                title={t.title}
              >
                <t.icon className="w-5 h-5" />
@@ -414,13 +416,13 @@ const Editor = () => {
 
            <div className="w-8 h-[1px] bg-surface-border my-2 shrink-0" />
 
-           <button onClick={() => setScale(s => s * 1.1)} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0" title="Zoom In"><ZoomIn className="w-5 h-5" /></button>
-           <button onClick={() => setScale(s => Math.max(0.1, s / 1.1))} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0" title="Zoom Out"><ZoomOut className="w-5 h-5" /></button>
-           <button onClick={() => setRotation(r => r + 90)} className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0" title="Rotate"><RotateCcw className="w-5 h-5" /></button>
+           <button onClick={() => setScale(s => s * 1.1)} aria-label="Zoom In" className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" title="Zoom In"><ZoomIn className="w-5 h-5" /></button>
+           <button onClick={() => setScale(s => Math.max(0.1, s / 1.1))} aria-label="Zoom Out" className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" title="Zoom Out"><ZoomOut className="w-5 h-5" /></button>
+           <button onClick={() => setRotation(r => r + 90)} aria-label="Rotate" className="p-3 rounded-xl hover:bg-surface text-gray-400 hover:text-white shrink-0 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" title="Rotate"><RotateCcw className="w-5 h-5" /></button>
            
            <div className="w-8 h-[1px] bg-surface-border my-2 shrink-0" />
-           <button onClick={handleUndo} disabled={historyStep === 0} className="p-3 rounded-xl hover:bg-surface text-gray-400 disabled:opacity-30 shrink-0" title="Undo"><Undo className="w-5 h-5" /></button>
-           <button onClick={handleRedo} disabled={historyStep === history.length - 1} className="p-3 rounded-xl hover:bg-surface text-gray-400 disabled:opacity-30 shrink-0" title="Redo"><Redo className="w-5 h-5" /></button>
+           <button onClick={handleUndo} disabled={historyStep === 0} aria-label="Undo" className="p-3 rounded-xl hover:bg-surface text-gray-400 disabled:opacity-30 shrink-0 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" title="Undo"><Undo className="w-5 h-5" /></button>
+           <button onClick={handleRedo} disabled={historyStep === history.length - 1} aria-label="Redo" className="p-3 rounded-xl hover:bg-surface text-gray-400 disabled:opacity-30 shrink-0 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none" title="Redo"><Redo className="w-5 h-5" /></button>
         </div>
 
         {/* Canvas Area */}
